@@ -162,7 +162,13 @@ done
 update-desktop-database ~/.local/share/applications 2>/dev/null || true
 ```
 
-**4. Cierra procesos antiguos de WPS en segundo plano y vuelve a abrir:**
+**4. Si el menú de GNOME usa la caché antigua (`LANG=es_ES.UTF-8`), fuerza `es_MX.UTF-8` en los scripts `/usr/bin/*`:**
+```bash
+sudo sed -i '1a export LANG=es_MX.UTF-8' /usr/bin/et /usr/bin/wps /usr/bin/wpp /usr/bin/wpspdf
+```
+*(Nota: al actualizar WPS Office se sobrescriben `/usr/bin/*`, pero los wrappers de `~/.local/bin/` y los lanzadores de `~/.local/share/applications/` se mantienen.)*
+
+**5. Cierra procesos antiguos de WPS en segundo plano y vuelve a abrir:**
 ```bash
 pkill -f /opt/kingsoft/wps-office/office6/
 et
