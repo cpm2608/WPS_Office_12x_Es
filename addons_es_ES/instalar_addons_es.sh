@@ -2,8 +2,9 @@
 set -euo pipefail
 
 # Instala (o restaura con --restore) las traducciones al español de los complementos
-# y menús de WPS Office 12.1 (Inicio/kstartpage, Centro de configuración/kweboptioncenter,
-# koptioncenter, panel de cuenta/kpromeaccountpanel y Características especiales/CT_WorkSpace.kuip).
+# y menús de WPS Office 12.1 (Inicio/kstartpage, barra lateral/khyperion, menú Nuevo/kcreatefilepanel,
+# Centro de configuración/kweboptioncenter, koptioncenter, panel de cuenta/kpromeaccountpanel
+# y Características especiales/CT_WorkSpace.kuip).
 
 BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OFFICE_DIR="/opt/kingsoft/wps-office/office6"
@@ -53,6 +54,8 @@ if [[ "${1:-}" == "--restore" ]]; then
   restore_file "${ADDONS_DIR}/koptioncenter/mui/es_ES/koptioncenter.qm"
   restore_file "${ADDONS_DIR}/kpromeaccountpanel/mui/es_ES/kpromeaccountpanel.qm"
   restore_file "${ADDONS_DIR}/kstartpage/mui/es_ES/kstartpage.qm"
+  restore_file "${ADDONS_DIR}/kcreatefilepanel/mui/es_ES/kcreatefilepanel.qm"
+  restore_file "${ADDONS_DIR}/khyperion/mui/es_ES/khyperion.qm"
   restore_file "${RES_DIR}/commands/wps/ongmani/CT_WorkSpace.kuip"
   restore_file "${RES_DIR}/commands/et/ongmani/CT_WorkSpace.kuip"
   restore_file "${RES_DIR}/commands/wpp/ongmani/CT_WorkSpace.kuip"
@@ -68,6 +71,8 @@ backup_and_copy "${BASE_DIR}/koptioncenter/mui/default/htmllinux/static/js/app.j
 backup_and_copy "${BASE_DIR}/koptioncenter/mui/es_ES/koptioncenter.qm" "${ADDONS_DIR}/koptioncenter/mui/es_ES/koptioncenter.qm"
 backup_and_copy "${BASE_DIR}/kpromeaccountpanel/mui/es_ES/kpromeaccountpanel.qm" "${ADDONS_DIR}/kpromeaccountpanel/mui/es_ES/kpromeaccountpanel.qm"
 backup_and_copy "${BASE_DIR}/kstartpage/mui/es_ES/kstartpage.qm" "${ADDONS_DIR}/kstartpage/mui/es_ES/kstartpage.qm"
+backup_and_copy "${BASE_DIR}/kcreatefilepanel/mui/es_ES/kcreatefilepanel.qm" "${ADDONS_DIR}/kcreatefilepanel/mui/es_ES/kcreatefilepanel.qm"
+backup_and_copy "${BASE_DIR}/khyperion/mui/es_ES/khyperion.qm" "${ADDONS_DIR}/khyperion/mui/es_ES/khyperion.qm"
 backup_and_copy "${BASE_DIR}/res/commands/wps/ongmani/CT_WorkSpace.kuip" "${RES_DIR}/commands/wps/ongmani/CT_WorkSpace.kuip"
 backup_and_copy "${BASE_DIR}/res/commands/et/ongmani/CT_WorkSpace.kuip" "${RES_DIR}/commands/et/ongmani/CT_WorkSpace.kuip"
 backup_and_copy "${BASE_DIR}/res/commands/wpp/ongmani/CT_WorkSpace.kuip" "${RES_DIR}/commands/wpp/ongmani/CT_WorkSpace.kuip"
