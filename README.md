@@ -46,6 +46,7 @@ El comando descarga este repositorio en una carpeta temporal, ejecuta todo el pr
 > 5. Configura `~/.config/Kingsoft/Office.conf` (`languages=es_ES`, `common\DefaultLanguage=3082`, `common\Local\UILanguage=3082`, `common\Local\RegionLanguage=es_MX`, `AppComponentMode=prome_independ`).
 > 6. Crea wrappers en `~/.local/bin/{et,wps,wpp,wpspdf}` y lanzadores en `~/.local/share/applications/` con `LANG=es_MX.UTF-8` y actualiza la base de datos de menú.
 > 7. Añade `export LANG=es_MX.UTF-8` a `/usr/bin/{et,wps,wpp,wpspdf}` (para evitar cachés de GNOME) sin duplicar la línea.
+> 8. Renombra las plantillas de **Documento nuevo** (`WPS文字文档.wps`, `WPS演示文稿.dps`, `WPS表格工作表.et`) a español (`Documento WPS.wps`, `Presentación WPS.dps`, `Hoja de cálculo WPS.et`) tanto en `~/Plantillas/` (`xdg-user-dir TEMPLATES`, sin candado) como en `/opt/kingsoft/wps-office/templates/`.
 
 ---
 
