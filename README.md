@@ -80,6 +80,27 @@ Después de instalar WPS Office, puedes habilitar la corrección ortográfica pa
    ![imagen](https://github.com/user-attachments/assets/a297b315-32e8-42ba-a1cf-3d1383ac9a13)
 
    ![imagen](https://github.com/user-attachments/assets/ea83a4c3-27b0-4667-ac46-f00c28c77b0e)
+
+### 🇳🇮 Español (Nicaragua) — `es_NI` actualizado (RLA-ES v2.9)
+
+El diccionario `spellcheck/es_NI/` de este fork está actualizado a **RLA-ES v2.9** (56,743 palabras frente a las 55,678 anteriores), con las siguientes correcciones:
+
+- `main.aff` y `main.dic` actualizados desde `sbosio/rla-es` (`v2.9`).
+- Corregido tabulador en `PFX w 0 ex .` (`main.aff`).
+- Corregida barra sobrante en `rosar/RED` (`main.dic`).
+- `dict.conf` actualizado con nombres en español (`Español (Nicaragua)`) para `es_ES`, `es_NI` y `es_MX`.
+
+**Instalación sin `sudo` (prioritaria sobre `/opt/kingsoft/...`):**
+```bash
+mkdir -p ~/.local/share/Kingsoft/office6/dicts/
+cp -r spellcheck/es_NI ~/.local/share/Kingsoft/office6/dicts/
+```
+
+> **⚠️ Nota técnica sobre WPS Office 12.1.2.30327:**  
+> Aunque `libhunspell.so` carga y valida `es_NI` correctamente (incluyendo voseo como `tenés` y errores como `corazon` → `corazón`), WPS Writer **omite ejecutar `Hunspell_spell`** cuando el texto del documento tiene etiqueta de idioma `<w:lang w:val="es-NI"/>` (ocurre lo mismo con otras variantes regionales como `es-AR`).  
+> - En documentos **sin** etiqueta `<w:lang>`, `locale_wps=es_NI` sí revisa con `es_NI`.
+> - Si tus documentos o plantillas etiquetan el texto como `es-ES` o `es-MX`, puedes usar el diccionario de Nicaragua copiando los mismos archivos en `~/.local/share/Kingsoft/office6/dicts/es_ES/` (o `es_MX/`) y manteniendo el idioma de revisión en `es_ES` (o `es_MX`).
+> - Si prefieres conservar `es_ES` separado, cambia el idioma del texto a `es_ES` / `es_MX` en **Revisar → Revisión ortográfica → Establecer idioma**.
    
 ---
 
