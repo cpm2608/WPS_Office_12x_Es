@@ -102,12 +102,15 @@ cp -r spellcheck/es_NI ~/.local/share/Kingsoft/office6/dicts/
 > - Si tus documentos o plantillas etiquetan el texto como `es-ES` o `es-MX`, puedes usar el diccionario de Nicaragua copiando los mismos archivos en `~/.local/share/Kingsoft/office6/dicts/es_ES/` (o `es_MX/`) y manteniendo el idioma de revisión en `es_ES` (o `es_MX`).
 > - Si prefieres conservar `es_ES` separado, cambia el idioma del texto a `es_ES` / `es_MX` en **Revisar → Revisión ortográfica → Establecer idioma**.
 
-### 🧩 Traducción de complementos (Inicio y Centro de configuración)
+### 🧩 Traducción de complementos (Inicio, Centro de configuración, menú Nuevo y Características especiales)
 
-La carpeta `addons_es_ES/` traduce partes de la interfaz que no cubre `mui/es_ES/`:
+La carpeta `addons_es_ES/` traduce y corrige las secciones de WPS Office 12.1.2.30327 que no cubre `mui/es_ES/`:
 
-- **Inicio / WPS Docs y menú de configuración** (`kstartpage.qm`, `kpromeaccountpanel.qm`).
-- **Centro de configuración (`设置中心`)** (`kweboptioncenter/entry/static/js/entry.js`, `koptioncenter/mui/default/htmllinux/static/js/app.js` y `koptioncenter.qm`).
+- **Inicio / WPS Docs y buscador** (`kstartpage.qm`, `kpromeaccountpanel.qm`).
+- **Barra lateral y filtros** (`khyperion.qm`).
+- **Menú Nuevo** (`kcreatefilepanel.qm` y `kcreatefilepanel.data` `qres` v2 reconstruido con los 27 JSON en español).
+- **Centro de configuración (`设置中心`)** (`kweboptioncenter/entry/{index.html,static/js/entry.js}`, `koptioncenter/mui/default/htmllinux/{index.html,static/js/app.js}` con hashes SRI `sha384` actualizados y `koptioncenter.qm`).
+- **Pestaña Características especiales** (`res/commands/{wps,et,wpp}/ongmani/CT_WorkSpace.kuip`, reemplazando claves `@app_*`/`@RB_*` sin traducir).
 
 **Instalación (crea respaldo `.bak` automático):**
 ```bash
@@ -120,6 +123,54 @@ sudo bash addons_es_ES/instalar_addons_es.sh --restore
 ```
 
 > **Nota:** Las tarjetas del panel lateral derecho (*Recomendaciones destacadas* como `稻壳资源`, `拆分合并器`, `图片转PDF`, `图片转文字`, `批量工具箱`) provienen del servidor remoto de Kingsoft en chino y no dependen de archivos `.qm` locales.
+
+### 💵 Moneda (`$` / `C$`) y separadores (`,` miles y `.` decimales) en WPS Spreadsheets
+
+En WPS Office 12.1.2.30327, `libkrt.so` tiene la entrada `localeInfo` de `es_NI` (`0x4c0a`, al igual que `es_CR`, `es_GT` y `es_HN`) sin completar `(1252, 29, 0, 0, 0, 0)`:
+
+- Con `LANG=es_ES.UTF-8`: pone `€` y formato europeo (`50.000,00 €`).
+- Con `LANG=es_NI.UTF-8`: usa `,` para miles y `.` para decimales (`5,000.00`), pero el botón rápido **Moneda** cae a **`£`**.
+- Con `LANG=es_MX.UTF-8` y `common\Local\RegionLanguage=es_MX`: usa **`,` para miles**, **`.` para decimales** y **`$` (`$5,000.00`)** en el botón rápido **Moneda**, manteniendo la interfaz en español (`languages=es_ES`).
+
+**1. Configura la región en `~/.config/Kingsoft/Office.conf` (sección `[6.0]`):**
+```ini
+[General]
+languages=es_ES
+
+[6.0]
+common\DefaultLanguage=3082
+common\Local\UILanguage=3082
+common\Local\RegionLanguage=es_MX
+```
+
+**2. Crea wrappers en `~/.local/bin/` (para terminal, sin `sudo`):**
+```bash
+mkdir -p ~/.local/bin
+for cmd in et wps wpp wpspdf; do
+  printf '#!/bin/sh\nexport LANG=es_MX.UTF-8\nexec /usr/bin/%s "$@"\n' "$cmd" > "$HOME/.local/bin/$cmd"
+  chmod +x "$HOME/.local/bin/$cmd"
+done
+```
+
+**3. Crea lanzadores locales en `~/.local/share/applications/` (menú, archivos y dock, sin `sudo`):**
+```bash
+mkdir -p ~/.local/share/applications
+for f in wps-office-et.desktop wps-office-wps.desktop wps-office-wpp.desktop wps-office-pdf.desktop wps-office-prometheus.desktop; do
+  cp "/usr/share/applications/$f" "$HOME/.local/share/applications/$f"
+  sed -i 's|^Exec=|Exec=env LANG=es_MX.UTF-8 |' "$HOME/.local/share/applications/$f"
+done
+update-desktop-database ~/.local/share/applications 2>/dev/null || true
+```
+
+**4. Cierra procesos antiguos de WPS en segundo plano y vuelve a abrir:**
+```bash
+pkill -f /opt/kingsoft/wps-office/office6/
+et
+```
+
+*(Opcional para todo el sistema: `sudo localectl set-locale LANG=es_MX.UTF-8` y cerrar sesión una vez.)*
+
+> **Córdoba nicaragüense (`C$` / `NIO`):** en cualquier celda o estilo personalizado (**Inicio → Estilos de celda → Nuevo estilo de celda**), usa **Formato de celdas → Moneda → `C$ Spanish(Nicaragua)`** o el formato personalizado `"C$"#,##0.00`.
    
 ---
 
