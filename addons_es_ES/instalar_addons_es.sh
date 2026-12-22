@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Instala (o restaura con --restore) las traducciones al español de los complementos
+# de WPS Office 12.1 (Inicio/kstartpage, Centro de configuración/kweboptioncenter,
+# koptioncenter y panel de cuenta/kpromeaccountpanel).
+
+BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ADDONS_DIR="/opt/kingsoft/wps-office/office6/addons"
+
+if [[ "${EUID}" -ne 0 ]]; then
+  echo "Ejecuta este script con sudo:"
+  echo "  sudo bash \"$0\" $*"
+  exit 1
+fi
+
+if [[ ! -d "${ADDONS_DIR}" ]]; then
+  echo "No se encontró ${ADDONS_DIR}. ¿Está instalado WPS Office?"
+  exit 1
+fi
+
+backup_and_copy() {
+  local src="$1"
+  local dst="$2"
+  mkdir -p "$(dirname "${dst}")"
+  if [[ -f "${dst}" && ! -f "${dst}.bak" ]]; then
+    cp -a "${dst}" "${dst}.bak"
+  fi
+  cp -f "${src}" "${dst}"
+  chmod 644 "${dst}"
+  echo "  [OK] ${dst}"
+}
+
+restore_file() {
+  local dst="$1"
+  if [[ -f "${dst}.bak" ]]; then
+    mv -f "${dst}.bak" "${dst}"
+    echo "  [RESTAURADO] ${dst}"
+  elif [[ -f "${dst}" ]]; then
+    rm -f "${dst}"
+    echo "  [ELIMINADO] ${dst}"
+  fi
+}
+
+if [[ "${1:-}" == "--restore" ]]; then
+  echo "Restaurando archivos originales de complementos..."
+  restore_file "${ADDONS_DIR}/kweboptioncenter/entry/static/js/entry.js"
+  restore_file "${ADDONS_DIR}/koptioncenter/mui/default/htmllinux/static/js/app.js"
+  restore_file "${ADDONS_DIR}/koptioncenter/mui/es_ES/koptioncenter.qm"
+  restore_file "${ADDONS_DIR}/kpromeaccountpanel/mui/es_ES/kpromeaccountpanel.qm"
+  restore_file "${ADDONS_DIR}/kstartpage/mui/es_ES/kstartpage.qm"
+  echo "Listo. Reinicia WPS Office para aplicar los cambios."
+  exit 0
+fi
+
+echo "Instalando traducciones al español para complementos de WPS Office..."
+backup_and_copy "${BASE_DIR}/kweboptioncenter/entry/static/js/entry.js" "${ADDONS_DIR}/kweboptioncenter/entry/static/js/entry.js"
+backup_and_copy "${BASE_DIR}/koptioncenter/mui/default/htmllinux/static/js/app.js" "${ADDONS_DIR}/koptioncenter/mui/default/htmllinux/static/js/app.js"
+backup_and_copy "${BASE_DIR}/koptioncenter/mui/es_ES/koptioncenter.qm" "${ADDONS_DIR}/koptioncenter/mui/es_ES/koptioncenter.qm"
+backup_and_copy "${BASE_DIR}/kpromeaccountpanel/mui/es_ES/kpromeaccountpanel.qm" "${ADDONS_DIR}/kpromeaccountpanel/mui/es_ES/kpromeaccountpanel.qm"
+backup_and_copy "${BASE_DIR}/kstartpage/mui/es_ES/kstartpage.qm" "${ADDONS_DIR}/kstartpage/mui/es_ES/kstartpage.qm"
+
+echo ""
+echo "Instalación completada. Cierra y vuelve a abrir WPS Office para ver los cambios."
+echo "Para revertir en cualquier momento: sudo bash \"$0\" --restore"

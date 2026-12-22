@@ -101,6 +101,25 @@ cp -r spellcheck/es_NI ~/.local/share/Kingsoft/office6/dicts/
 > - En documentos **sin** etiqueta `<w:lang>`, `locale_wps=es_NI` sí revisa con `es_NI`.
 > - Si tus documentos o plantillas etiquetan el texto como `es-ES` o `es-MX`, puedes usar el diccionario de Nicaragua copiando los mismos archivos en `~/.local/share/Kingsoft/office6/dicts/es_ES/` (o `es_MX/`) y manteniendo el idioma de revisión en `es_ES` (o `es_MX`).
 > - Si prefieres conservar `es_ES` separado, cambia el idioma del texto a `es_ES` / `es_MX` en **Revisar → Revisión ortográfica → Establecer idioma**.
+
+### 🧩 Traducción de complementos (Inicio y Centro de configuración)
+
+La carpeta `addons_es_ES/` traduce partes de la interfaz que no cubre `mui/es_ES/`:
+
+- **Inicio / WPS Docs y menú de configuración** (`kstartpage.qm`, `kpromeaccountpanel.qm`).
+- **Centro de configuración (`设置中心`)** (`kweboptioncenter/entry/static/js/entry.js`, `koptioncenter/mui/default/htmllinux/static/js/app.js` y `koptioncenter.qm`).
+
+**Instalación (crea respaldo `.bak` automático):**
+```bash
+sudo bash addons_es_ES/instalar_addons_es.sh
+```
+
+**Para revertir los cambios:**
+```bash
+sudo bash addons_es_ES/instalar_addons_es.sh --restore
+```
+
+> **Nota:** Las tarjetas del panel lateral derecho (*Recomendaciones destacadas* como `稻壳资源`, `拆分合并器`, `图片转PDF`, `图片转文字`, `批量工具箱`) provienen del servidor remoto de Kingsoft en chino y no dependen de archivos `.qm` locales.
    
 ---
 
