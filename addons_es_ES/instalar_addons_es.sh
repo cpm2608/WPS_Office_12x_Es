@@ -44,7 +44,9 @@ restore_file() {
 
 if [[ "${1:-}" == "--restore" ]]; then
   echo "Restaurando archivos originales de complementos..."
+  restore_file "${ADDONS_DIR}/kweboptioncenter/entry/index.html"
   restore_file "${ADDONS_DIR}/kweboptioncenter/entry/static/js/entry.js"
+  restore_file "${ADDONS_DIR}/koptioncenter/mui/default/htmllinux/index.html"
   restore_file "${ADDONS_DIR}/koptioncenter/mui/default/htmllinux/static/js/app.js"
   restore_file "${ADDONS_DIR}/koptioncenter/mui/es_ES/koptioncenter.qm"
   restore_file "${ADDONS_DIR}/kpromeaccountpanel/mui/es_ES/kpromeaccountpanel.qm"
@@ -54,7 +56,9 @@ if [[ "${1:-}" == "--restore" ]]; then
 fi
 
 echo "Instalando traducciones al español para complementos de WPS Office..."
+backup_and_copy "${BASE_DIR}/kweboptioncenter/entry/index.html" "${ADDONS_DIR}/kweboptioncenter/entry/index.html"
 backup_and_copy "${BASE_DIR}/kweboptioncenter/entry/static/js/entry.js" "${ADDONS_DIR}/kweboptioncenter/entry/static/js/entry.js"
+backup_and_copy "${BASE_DIR}/koptioncenter/mui/default/htmllinux/index.html" "${ADDONS_DIR}/koptioncenter/mui/default/htmllinux/index.html"
 backup_and_copy "${BASE_DIR}/koptioncenter/mui/default/htmllinux/static/js/app.js" "${ADDONS_DIR}/koptioncenter/mui/default/htmllinux/static/js/app.js"
 backup_and_copy "${BASE_DIR}/koptioncenter/mui/es_ES/koptioncenter.qm" "${ADDONS_DIR}/koptioncenter/mui/es_ES/koptioncenter.qm"
 backup_and_copy "${BASE_DIR}/kpromeaccountpanel/mui/es_ES/kpromeaccountpanel.qm" "${ADDONS_DIR}/kpromeaccountpanel/mui/es_ES/kpromeaccountpanel.qm"
