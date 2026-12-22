@@ -1,0 +1,216 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<shell component="wps" tc="ongmani.ct_workspace" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<libraries/>
+	<commands>
+		<KAppCommand appCmdObj="kexportimage" appId="kexportimage" customTip="ExportWeiboImageCmd" detail="CloudSvr" dialogHint="1" hotKey="X" icon="change_to_pic_two_kd" id="ExportWeiboImageCmd" idKey="WpsExportWeiboImage" idMso="FileSaveAsPicture" needLogin="false" rbHotKey="X" text2="Exportar imagen" text="Exportar imagen" vipMode="2" vipModeUrlId="output_long_img"/>
+		<KAppCommand appCmdObj="PdfImportCurrentPic" appId="photo2pdf" entrance="writer_tools&amp;module=writer&amp;sub_module=tools_tab&amp;new_position=picture_to_pdf" icon="change_pic_to_pdf_kd" id="Photo2pdf_ws_toolbar" needLogin="false" text="Imagen a PDF"/>
+		<KAppCommand action="Split" appCmdObj="Pdf2Word" appId="kpdf2wordv2" icon="PDFSplit" id="app_kpdf2wordv2_workspace_split" text="Dividir PDF"/>
+		<KAppCommand action="Merge" appCmdObj="Pdf2Word" appId="kpdf2wordv2" icon="PDFMerge" id="app_kpdf2wordv2_workspace_merge" text="Unir PDF"/>
+		<KAppCommand appId="kpapertypeset" customTip="PaperTypeset" icon="doc_paper_typeset_kd" id="app_papertypeset_workspace" needLogin="false" text="Formato tesis" vipMode="2" vipModeUrlId="paper_layout"/>
+		<KAppCommand appId="kdocreview_photo" icon="pic_magnifier_kd" id="app_CT_WorkSpace_kdocreview_photo" idKey="WpsCTWorkSpaceKdocreviewPhoto" needLogin="false" text="Revisión de imagen" tipContent="" tipTitle=""/>
+		<KxLegacyTriggerCommand controlType="0" customTip="RestrictEditing" icon="doc_lock_kd" id="RestrictEditingRainbow" idMso="ReviewRestrictFormatting" ksoCmd="RestrictEditing" rbHotKey="PE" text="Restringir edición"/>
+		<KxFileMenuDataRecoverCommand customTip="DataRecover" hotKey="r" icon="data_recover_kd" id="RbFileMenuDataRecover" idKey="DataRecoveryMaster" infoId="r" ksourl="L10N:DATA_RECOVER_URL" needLogin="false" processName="@WPS Data Recovery Master" text="Recuperar datos" vipMode="2" vipModeUrlId="data_recover"/>
+		<KAiBeautifyProxyCommand autoLoad="true" delayLoadLib="false" delayloadPath="commands/wps/ongmani/ProxyCommands.kuip" id="ProxyOfficialDocMaterialCollection" targetId="OfficialDocMaterialCollection" targetModule="kofficialdocumentassist" text="Recopilación"/>
+		<kxKOSOpenCloudFileCommand customTip="KOSOpenCloudFileTip" dialogHint="1" hotKey="O" icon="folder_cloud_kd" id="KOSOpenCloudFileCmd" idKey="WpsEnableCloudDocs" ksoCmd="KOSOpenCloudFileCmd" rbHotKey="O" text="Abrir de la nube"/>
+		<kxKOSSaveToCloudCommand customTip="KOSSaveFileTocloudTip" dialogHint="1" hotKey="Y" icon="transmit_upload_kd" id="KOSSaveToCloudCmd" idKey="WpsEnableCloudDocs" ksoCmd="KOSSaveToCloudCmd" needLogin="false" rbHotKey="Y" text="Guardar en la nube"/>
+		<KxKsoHomepageTriggerCommand currentChannel="" customTip="KOSHomepageTip" dialogHint="1" hotKey="R" icon="OS_Homepage" id="KOSRoamingfileCmd" ksoCmd="HomepagePlugin" rbHotKey="R" text="Mi WPS"/>
+		<kxKOSRoamingfileCommand customTip="KOSRoamingfileTip" dialogHint="1" hotKey="R" icon="OS_RoamingfilePro" id="KOSRoamingfileCmd" ksoCmd="KOSRoamingfileCmd" rbHotKey="R" text="Sincronización"/>
+		<KOSUserCloud customTip="Documentos en línea" id="RB_UserCloud" text="Documentos en línea">
+			<command idKey="WpsEnableCloudDocs" idQ="KOSOpenCloudFileCmd"/>
+			<command idKey="WpsEnableCloudDocs" idQ="KOSSaveToCloudCmd"/>
+			<KxDocumentHistoryCommand hotKey="h" icon="cloud_file_history_kd" id="RbFileMenuDocumentHistory" idKey="FileMenuDocumentHistoryEntry" text="Historial"/>
+		</KOSUserCloud>
+		<KListCommand id="RB_ProfessionalPlugins_Group1">
+			<command idQ="TranslationSelect" proxyCmdId="ProxyTranslationSelect"/>
+		</KListCommand>
+		<KxAutoVersionCommand customTip="AutoVersion" dialogHint="1" hotKey="A" icon="WS_AutoVersiong" id="AutoVersionCmd" ksoCmd="AutoVersionCmd" rbHotKey="A" text2="Activar autoguardado" text="Activar autoguardado"/>
+		<KxStopAutoVersionCommand customTip="StopAutoVersion" dialogHint="1" hotKey="S" icon="WS_AutoVersiong" id="StopAutoVersionCmd" ksoCmd="StopAutoVersionCmd" rbHotKey="S" text2="Desactivar autoguardado" text="Desactivar autoguardado"/>
+		<KxMarkVersionCommand customTip="MarkVersion" dialogHint="1" hotKey="M" icon="WS_MarkVersiong" id="MarkVersionCmd" ksoCmd="MarkVersionCmd" rbHotKey="M" text2="Copia manual" text="Copia manual"/>
+		<KxExplorVersionCommand customTip="ExplorVersion" dialogHint="1" hotKey="E" icon="WS_ExplorVersiong" id="ExplorVersionCmd" ksoCmd="ExplorVersionCmd" rbHotKey="E" text2="Ver copias" text="Ver copias"/>
+		<KxExplorBackupDirCommand customTip="ExplorBackupDir" dialogHint="1" hotKey="S" icon="WS_ExplorBackupdir" id="ExplorBackupDirCmd" ksoCmd="ExplorBackupDirCmd" rbHotKey="S" text2="Bóveda" text="Bóveda"/>
+		<kxAutobackupList customTip="Autobackup" id="RB_Autobackup" text="Bóveda">
+			<KListCommand customTip="WorkSpace_Backup" hotKey="B" icon="WS_AutoVersiong" id="BackupMenuInWorkSpaceTab" qtspyName="BackupMenuInWorkSpaceTab" rbHotKey="B" text="Copias de seguridad">
+				<command idQ="AutoVersionCmd"/>
+				<command idQ="StopAutoVersionCmd"/>
+				<command idQ="MarkVersionCmd"/>
+				<command idQ="ExplorVersionCmd"/>
+			</KListCommand>
+			<command idQ="ExplorBackupDirCmd"/>
+		</kxAutobackupList>
+		<KListCommand customTip="@Help us to improve WPS Office" id="RB_CloudGuid" text="Ayuda">
+			<KxOpenUrlCommand customTip="DocerURLEntranceTip" hotKey="d" icon="docer_kd" idKey="DocerEntrance" qtspyName="DocerURLEntrance" referenceDisable="1" text="Plantillas" url="http://www.docer.com/?from=wps_func_wpssp"/>
+		</KListCommand>
+		<KxExportPdfLegacyTriggerCommand aid="80004" controlType="0" customTip="ExportToPDF" dialogHint="1" filter="support:ExportToPDF=true;platform!=darwin" hotKey="f" icon="change_to_pdf_two_kd" iconQat="change_to_pdf_two_kd" id="PrintToPDF" idMso="FileSaveAsPdfOrXps" ksoCmd="PrintToPDF" text="Exportar a PDF"/>
+		<KxExportPdfRBLegacyTriggerCommand aid="92106" controlType="0" customTip="ExportToPDF" dialogHint="1" entrance="writer_tools&amp;module=writer&amp;sub_module=tools_tab&amp;new_position=exportpdf" filter="support:ExportToPDF=true;platform!=darwin" hotKey="OF" icon="change_to_pdf_two_kd" iconQat="change_to_pdf_two_kd" id="ExportPDF" idMso="FileSaveAsPdfOrXps" ksoCmd="PrintToPDF" needLogin="false" rbHotKey="OF" text="Exportar a PDF" vipMode="0" vipModeUrlId="batch_output_pdf"/>
+		<KListCommand id="RB_SpecialTool" text="Características especiales">
+			<command idKey="SpecialFeaturesPdfConvert" idQ="PDF2WordV2" proxyCmdId="ProxyPDF2WordV2"/>
+			<command idKey="SpecialFeaturesPdfConvert" idQ="PDF2ExcelV2" proxyCmdId="ProxyPDF2ExcelV2"/>
+			<command idKey="SpecialFeaturesPdfConvert" idQ="PDF2PPTV2" proxyCmdId="ProxyPDF2PPTV2"/>
+			<command filter="support:ExportToPDF=true" idQ="ExportPDF"/>
+			<command idKey="WPSExportWeiboImageCmd" idQ="ExportWeiboImageCmd"/>
+			<command idKey="WPSSaveAsExportWeiboImage" idQ="SaveAsExportWeiboImage"/>
+			<command idKey="WPSPdfToPhotoCmd" idQ="Pdf2PhotoCmd"/>
+			<command filter="support:OCRTool=true" idQ="OCRToolCmd_workspace"/>
+			<command idQ="ScreenGrabOcrMenu"/>
+			<command idQ="Photo2Pdf"/>
+		</KListCommand>
+		<KListCommand id="RB_SendFile" text="Enviar archivo">
+			<KxSendFileCommand customTip="SendFileTip" icon="send_file_kd" id="WSSendFile" idKey="WSSendFileEntry" needLogin="false" text="Enviar archivo"/>
+		</KListCommand>
+		<KListCommand id="RB_OneStepSave" text="Guardado rápido">
+			<KxCloudOneStepSaveCommand customTip="OneStepSaveTip" icon="OS_OneStepSave" id="OneStepSave" idKey="CloudOneStepSave" text="Guardado rápido"/>
+		</KListCommand>
+		<KListCommand id="RB_FileTools" text="Herramientas">
+			<KAppCommand appId="kdocumentfix" icon="doc_modification_kd" id="documentFixCmd" idKey="WpsFileToolsDocumentFix" needLogin="false" text="Reparar"/>
+			<command idKey="WpsBackupCenter" idQ="BackupCenter"/>
+			<command idKey="WpsFileToolsDocumentHistory" idQ="RbFileMenuDocumentHistory"/>
+		</KListCommand>
+		<KListCommand id="RB_AccountEncryption" text="Seguridad">
+			<KProxyCommand customTip="DocPermission" defaultPage="Account" delayloadPath="commands/wps/ongmani/ProxyCommands.kuip" hotKey="p" icon="doc_encryption_kd" id="AccountEncryptionInWorkSpaceTab" idKey="DocSecurityPermission" infoNum="15" qtspyName="DocumentsPremissions" rbHotKey="PE" targetModule="docpermission" text="Cifrar"/>
+		</KListCommand>
+		<KListCommand filter="platform!=darwin" id="RB_PaperCheck" visibleDependsOnSubCmds="1">
+			<command idQ="KxPaperCheckCommand" proxyCmdId="ProxyKxPaperCheckCommand"/>
+		</KListCommand>
+		<KListCommand id="RB_ProfessionalPlugins_Group2">
+			<command idQ="TranslationSelect" proxyCmdId="ProxyTranslationSelect"/>
+			<command idQ="PDF2WordV2" proxyCmdId="ProxyPDF2WordV2"/>
+			<command idQ="Photo2Pdf" proxyCmdId="ProxyPhoto2Pdf"/>
+			<command idQ="KDocTranslateCmd"/>
+		</KListCommand>
+		<KListCommand id="RB_DocerMall">
+			<KxDocerMallLegacyTriggerCommand customTip="DocerMall" dialogHint="1" icon="docer_kd" id="DocerMall" idKey="RbDocerMall" ksoCmd="DocerMall" qtspyName="DocerMallCmd" text="Tienda plantillas"/>
+		</KListCommand>
+		<KListCommand id="RB_OnlineCooperation">
+			<KOnlineCooperationCommand customTip="OnlineCooperation" icon="people_add_kd" id="OnlineCooperation" needLogin="false" text="Edición en línea"/>
+		</KListCommand>
+		<KListCommand id="RB_Kfproofread">
+			<command idQ="WpsProofreadCmd" proxyCmdId="ProxyWpsProofreadCmd"/>
+		</KListCommand>
+		<KListCommand id="RB_GroupSendingAssist">
+			<command idQ="KxGroupSendingAssistCommand" proxyCmdId="ProxyKxGroupSendingAssistCommand"/>
+		</KListCommand>
+		<KListCommand id="RB_JsApiOpenUrl">
+			<command idQ="KxJsOpenUrlCommand" proxyCmdId="ProxyKxJsOpenUrlCommand"/>
+		</KListCommand>
+		<KAppCommand appId="kcomposekit" customTip="ComposeKit" icon="pen_fountain_kd" id="app_kcomposekit_workspace" text="Maquetación"/>
+		<KAppCommand action="Pic2Txt" appCmdObj="ImportCurrentPic" appFlags="wpsmember" appId="kocrtool" icon="scan_ocr_kd" id="app_kocrtool_menu_2text" idKey="PictureExtractPureText" text="Extraer texto"/>
+		<KAppCommand action="Pic2Word" appCmdObj="ImportCurrentPic" appFlags="wpsmember" appId="kocrtool" icon="change_pic_to_wps_kd" id="app_kocrtool_menu_2txt" idKey="PictureConvertWord" text="A Word"/>
+		<KAppCommand action="Pic2Xls" appCmdObj="ImportCurrentPic" appFlags="wpsmember" appId="kocrtool" icon="change_pic_to_et_kd" id="app_kocrtool_menu_2xlsl" idKey="PictureConvertExcel" text="A Excel"/>
+		<KAppCommand action="Pic2Pptx" appCmdObj="ImportCurrentPic" appFlags="wpsmember" appId="kocrtool" icon="change_pic_to_ppt_kd" id="app_kocrtool_menu_2ppt" idKey="PictureConverttPpt" text="A PPT"/>
+		<KAppCommand action="Card2Txt" appCmdObj="ImportCurrentPic" appFlags="wpsmember" appId="kocrtool" icon="id_card_kd" id="app_kocrtool_menu_card2txt" idKey="CardExtractText" text="Extraer tarjeta"/>
+		<KAppCommand appCmdObj="BatchToolBox" appId="batchtoolbox" icon="batch_toolbox_kd" id="app_batchtoolbox_workspace" text="Lotes" tipContent="" tipTitle=""/>
+		<KAppCommand appCmdObj="BatchToolBox" appId="batchtoolbox" icon="batch_kd" id="app_batchtoolbox_menu_batchtoolbox" text="Herramientas por lotes"/>
+		<KAppQuickMenuCommand customTip="ExportWeiboImageCmd" icon="change_to_pic_two_kd" id="app_ct_workspace_kexportimage" referenceCommand="ExportWeiboImageCmd" text="Exportar imagen">
+			<command idQ="KExportImage"/>
+			<KAppCommand appCmdObj="AILongChart" appId="photoailongchart" filter="darwin" icon="pic_star_two_kd" id="app_photoailongchart" idKey="AIPhotolongchart" text="Infografía IA"/>
+		</KAppQuickMenuCommand>
+		<KAppCommand appId="kwpsai_speaker" hotKey="a" icon="doc_voice_reading_kd" id="AISpeaker" idKey="AISpeaker" rbHotKey="A" text="Lectura IA"/>
+		<KxWpsAITypesetEntryTriggerCommand customTip="WPSAIEntryMoreTypeset" entry="toolbar" functionName="SmartLayoutI18nMore" icon="more_kd" id="TypesetEntryI18nMore_WorkSpace" idKey="WPSAISeparateEntryPaper" openPosition="wps_premium_AItypesetting" pluginName="kwebwpsdoccomposing" routeName="composing" showCustomTipInMenu="true" text="Más estilos" visible="true"/>
+		<KxHomeAITypoListCommand customTip="RB AI Typeset" hotKey="T" icon="ai_layout_kd" id="AITypesetI18nEntryList_WorkSpace" idKey="WPSAISeparateEntryPaper" rbHotKey="T" redPoint="true" referenceCommand="TypesetEntryI18nMore_WorkSpace" text="Diseño IA">
+			<KxWpsAITypesetProxyCommand categoryId="SmartLayoutI18nGen" delayLoadLib="false" delayloadPath="commands/wps/ongmani/ProxyCommands.kuip" icon="ai_layout_kd" id="SmartLayoutI18nGen_WorkSpace" idKey="WPSAISeparateEntryPaper" targetId="SmartLayoutI18nGen" targetModule="kwpsaitypeset" text="Documento" visible="true"/>
+			<command id="TypesetSeparateEntryPaper_WorkSpace" idQ="TypesetSeparateEntryPaper"/>
+			<KxWpsAITypesetProxyCommand categoryId="SmartLayoutI18nResume" delayLoadLib="false" delayloadPath="commands/wps/ongmani/ProxyCommands.kuip" icon="ai_resume_layout_kd" id="SmartLayoutI18nResume_WorkSpace" idKey="WPSAISeparateEntryPaper" targetId="SmartLayoutI18nResume" targetModule="kwpsaitypeset" text="Formato currículum" visible="true"/>
+			<KxWpsAITypesetProxyCommand categoryId="SmartLayoutI18nContract" delayLoadLib="false" delayloadPath="commands/wps/ongmani/ProxyCommands.kuip" icon="ai_contract_layout_kd" id="SmartLayoutI18nContract_WorkSpace" idKey="WPSAISeparateEntryPaper" targetId="SmartLayoutI18nContract" targetModule="kwpsaitypeset" text="Formato contrato" visible="true"/>
+		</KxHomeAITypoListCommand>
+		<KAppQuickMenuCommand icon="change_pic_to_wps_kd" id="Picture_OCR_Tool_WorkSpace" idKey="CommonPictureToText" needLogin="false" referenceCommand="app_kocrtool_picturetool_2txt" text="Imagen a texto">
+			<command idQ="app_kocrtool_menu_2text"/>
+			<command idQ="app_kocrtool_menu_2txt"/>
+			<command idQ="app_kocrtool_menu_2xlsl"/>
+			<command idQ="app_kocrtool_menu_2ppt"/>
+			<command idQ="app_kocrtool_menu_card2txt"/>
+		</KAppQuickMenuCommand>
+		<KAutoHideListCommand icon="batch_change_type_kd" id="RB_CommonCmd_Trans" text="Traducir" tipContent="" tipTitle="">
+			<command filter="platform=linux" idQ="ExportWeiboImageCmd"/>
+			<KAppQuickMenuCommand filter="platform=linux;platform!=android" icon="pic_convert_kd" id="app_kocrtool_workspace_menu" idKey="PremiumServicesPictureOCR" text="Convertir imagen">
+				<command idQ="app_ocrtool_menu_2txt"/>
+				<command idQ="app_ocrtool_menu_2xlsl"/>
+			</KAppQuickMenuCommand>
+			<command idKey="WpsCTWorkSpaceExportPDF" idQ="ExportPDF"/>
+			<command idKey="WpsCTWorkSpaceScreenGrabOcrMenu" idQ="ScreenGrabOcrMenu"/>
+			<KWrapperListCommand filter="platform=win32,linux" icon="batch_change_type_kd" id="list_typetransfer_workspace" idKey="WpsCTWorkSpaceListTypetransferWorkspace" needLogin="false" panelTitle="Conversión de formato" targetType="KWorkspaceAppPanelCommand" text="Convertir" tipContent="Convierte documentos entre PDF, Word, Excel y PowerPoint." tipTitle="Conversión de formato" vipMode="2">
+				<KAppCommand action="ConvertToWord" appBtnBkIcon="world_colours" appCmdObj="Pdf2Word" appFlags="wpsmember" appId="kpdf2wordv2" filter="platform=win32,linux" icon="change_to_word_kd" id="app_kpdf2wordv2_workspacesecpanel_2word_typetransfer" idKey="WpsCTWorkSpaceAppKpdf2wordv2Workspacesecpanel2wordTypetransfer" panelBtnIcon="pdf2word_colorful_kd" panelBtnSize="large" text="PDF a Word" tipContent="Convierte archivos PDF en documentos de Word editables." vipModeUrlId="pdf2doc"/>
+				<KAppCommand action="ConvertToExcel" appBtnBkIcon="excel_colours" appCmdObj="Pdf2Word" appFlags="wpsmember" appId="kpdf2wordv2" filter="platform=win32,linux" icon="change_to_sheet_kd" id="app_kpdf2wordv2_workspacesecpanel_2excel_typetransfer" idKey="WpsCTWorkSpaceAppKpdf2wordv2Workspacesecpanel2excelTypetransfer" panelBtnIcon="pdf2sheet_colorful_kd" panelBtnSize="large" text="PDF a Excel" tipContent="Convierte tablas de PDF en hojas de cálculo de Excel." vipModeUrlId="pdf2excel"/>
+				<KAppCommand action="ConvertToPowerPoint" appBtnBkIcon="ppt_colours" appCmdObj="Pdf2Word" appFlags="wpsmember" appId="kpdf2wordv2" filter="platform=win32,linux" icon="change_to_ppt_kd" id="app_kpdf2wordv2_workspacesecpanel_2ppt_typetransfer" idKey="WpsCTWorkSpaceAppKpdf2wordv2Workspacesecpanel2pptTypetransfer" panelBtnIcon="pdf2ppt_colorful_kd" panelBtnSize="large" text="PDF a PPT" tipContent="Convierte archivos PDF en presentaciones de PowerPoint." triggerHotKey="Ctrl+Shift+P" vipModeUrlId="pdf2ppt"/>
+				<KAppCommand action="merge" appBtnBkIcon="pdf_colours" appCmdObj="SplitMerge" appFlags="wpsmember" appId="ksplitmerge" filter="platform=linux" icon="doc_merge_kd" id="app_CT_WorkSpace_ksplitmerge_Wps_Merge" idKey="WpsCTWorkSpaceAppCTWorkSpaceKsplitmergeWpsMerge" panelBtnIcon="doc_merge_colorful_kd" panelBtnSize="large" text="Unir PDF" tipContent=""/>
+				<KAppCommand action="split" appBtnBkIcon="pdf_colours" appCmdObj="SplitMerge" appFlags="wpsmember" appId="ksplitmerge" filter="platform=linux" icon="doc_split_kd" id="app_CT_WorkSpace_ksplitmerge_Wps_Split" idKey="WpsCTWorkSpaceAppCTWorkSpaceKsplitmergeWpsSplit" panelBtnIcon="doc_split_colorful_kd" panelBtnSize="large" text="Dividir PDF" tipContent=""/>
+			</KWrapperListCommand>
+			<KAppCommand appId="kapower" customTip="ScreenRecording" icon="player_capture_kd" id="ScreenRecording" idKey="CommonRbScreenRecording" needLogin="false" text="Grabar pantalla"/>
+			<KAppCommand action="WPSWorkSpace" appCmdObj="GenerateScannedCopy" appId="kwebgeneratescannedcopy" entrance="MemberExclusive_wps" icon="scan_photo_identification_kd" id="app_kwebgeneratescannedcopy_WPSWorkSpace" text="Copia escaneada"/>
+		</KAutoHideListCommand>
+		<KVipAppAiCommand aiFuncKey="WPS_layout_typeDoc" appId="kwpsai_typedoc_more" icon="more_kd" id="vipappai_wps_layout_typedoc_moretype" idKey="WpsCTWorkSpaceVipappaiWpsLayoutTypedocMoretype" needLogin="false" targetCmd="WpsCopilot" text="Más diseños" tipContent="" tipTitle=""/>
+		<KAutoHideListCommand icon="ai_kd" id="RB_WPSAIGC" idKey="AIMemberShipTabEntry" text="WPS AI">
+			<command idQ="WpsRbAiContentGenerate"/>
+			<command idQ="WpsRbAiModify"/>
+			<command idQ="WpsRbAiGenerateContinue"/>
+			<command idQ="WpsRbAiGenerateRewrite"/>
+			<command idQ="WpsRbAiGenerateLonger"/>
+			<command idQ="WpsRbAiGenerateShorter"/>
+			<command idQ="WpsRbAiPolish"/>
+			<command idQ="AITypesetI18nEntryList_WorkSpace"/>
+		</KAutoHideListCommand>
+		<KAutoHideListCommand icon="ai_kd" id="RB_WPSAI" text="WPS AI">
+			<KxSpellCheckChooseCommand controlType="15" customTip="AI Proof" hotKey="S" icon="spell_check_kd" id="CheckSpellingToolBar_home_spell" idKey="AiSpellcheckEntry" shellEntry="membership_grammar_toolbar_spell" text="Corrección IA"/>
+			<KxProofreadAppCommand action="AIProofread" appId="kproofread" args="ai_open_position:writer_CT_Premium_Proofread" customTip="AIProofing" icon="doc_tick_kd" id="WorkSpace_aiproofread" idKey="WPSAIProofread" text="Corrección IA"/>
+			<KxSpellCheckChooseCommand controlType="15" customTip="AI Proof" hotKey="I" icon="ai_refine_kd" id="CheckSpellingToolBar_home_refine" idKey="AiSpellcheckEntry" shellEntry="membership_grammar_toolbar_refine" text="Mejorar texto"/>
+			<KAppSyncTranslateCommand aiControlName="ai_parallel_translate" appId="kimmersivetranslate" customTip="SyncTranslate" entrance="wps_review_tab&amp;module=wps&amp;sub_module=review_tab&amp;new_position=top_bar_review_tab" icon="translation_kd" id="app_immersive_translate_workspace" idKey="CommonFullTextTranslate" text="Traducción simultánea"/>
+			<command filter="platform!=darwin" idQ="app_CT_WorkSpace_kdocreview_photo"/>
+		</KAutoHideListCommand>
+		<KAutoHideListCommand icon="paper_assistant_kd" id="RB_CommonCmd_ThesisService" text="Herramientas académicas">
+			<KAppCommand appCmdObj="ImportActiveFile" appId="kpapercheckapp" filter="platform=linux;platform!=android,ohos" icon="magnifier_plagiarism_check_kd" id="app_CT_WorkSpace_kpapercheckapp" text="Revisión"/>
+			<KAppCommand action="aigcthesis" appId="AK20250819HCSFXA" icon="ai_paper_assistant_kd" id="app_CT_WorkSpace_AK20250819HCSFXA" needLogin="false" text="Revisión"/>
+			<KAppCommand action="report" appId="AK20250819HCSFXA" icon="doc_page_number_kd" id="app_CT_WorkSpace_AK20250819HCSFXA_report" needLogin="false" text="Informe"/>
+			<command idKey="WpsCTWorkSpaceVipappaiWpsLayoutTypedocPaper" idQ="vipappai_wps_layout_typedoc_paper"/>
+			<KAppRbTabTriggerCommand appFlags="wpsmember" appId="kpapertoolbox" icon="paper_assistant_kd" id="app_CT_WorkSpace_kpapertoolbox" idKey="WpsCTWorkSpaceAppCTWorkSpaceKpapertoolbox" needLogin="false" text="Herramientas académicas" tipContent="" tipTitle=""/>
+		</KAutoHideListCommand>
+		<KAutoHideListCommand icon="batch_change_type_kd" id="RB_CommonCmd_Sceenservice" text="Captura y grabación" tipContent="" tipTitle="">
+			<KAppCommand appCmdObj="BatchCompress" appId="kdocumentslimming" customTip="DocumentSlimming" dialogHint="1" hotKey="V" icon="file_compression_kd" id="DocumentSlimmingTab" idKey="AIMemberShipTabEntry" idMso="DocumentSlimming" needLogin="false" qtspyName="DocumentSlimmingTab" rbHotKey="V" text="Reducir tamaño"/>
+			<command idKey="WpsCTWorkSpaceDoctranslateWorkSpace" idQ="Doctranslate_WorkSpace"/>
+			<command idKey="WpsCTWorkSpaceDoctranslateWorkSpace" idQ="Unitytranslatepane_Workspace"/>
+			<command idKey="WpsCTWorkSpaceVipappaiWpsLayoutTypedocOfficial" idQ="vipappai_wps_layout_typedoc_official"/>
+			<KAccountRelatedAppCommand id="app_CT_WorkSpace_bid_documents_" needLogin="false">
+				<KAppCommand appFlags="recommend" appId="AK20250819VFFERA" icon="ai_tender_document_kd" id="app_CT_WorkSpace_AK20250819VFFERA_" needLogin="false" text="Análisis" tipContent="" tipTitle="" vipMode="4"/>
+			</KAccountRelatedAppCommand>
+			<command idQ="JumpDocerResumeAssitVip"/>
+		</KAutoHideListCommand>
+		<KAutoHideListCommand icon="handy_tool_kd" id="RB_CommonCmd_convenience_tool" text="Herramientas útiles" tipContent="" tipTitle="">
+			<command filter="platform=linux;platform!=ohos" idKey="CTWorkSpaceAppBatchtoolbox" idQ="app_batchtoolbox_workspace"/>
+		</KAutoHideListCommand>
+		<KAutoHideListCommand filter="platform=win32,linux" icon="folder_star_kd" id="RB_CommonCmd_template_resource" text="Plantillas" tipContent="" tipTitle="">
+			<KInsertTabDocerResourceAllCommand action="find" appId="docerresourceshop" customTip="DocerResourceShop" entry="more_dreshop" filter="platform=linux;support:DisableDocerResourceEntry=false" hotKey="d" icon="docer_resource_shop_kd" id="app_kdocerresource_complex" isCef="1" text="Recursos Docer"/>
+		</KAutoHideListCommand>
+	</commands>
+	<subcommands>
+		<subcommand id="CT_WorkSpace" idKey="WpsWorkSpaceTab">
+			<command idQ="RB_UserCloud"/>
+			<separator/>
+			<command idKey="WpsOnlineFeatures" idQ="RB_ProfessionalPlugins_Group1"/>
+			<separator idKey="WpsOnlineFeatures"/>
+			<separator/>
+			<command idQ="RB_DocerMall"/>
+			<command idKey="OnlineCooperationUse" idQ="RB_OnlineCooperation"/>
+			<command idKey="FileToolsCommand" idQ="RB_FileTools"/>
+			<separator idKey="FileToolsSeparator"/>
+		</subcommand>
+		<subcommand filter="platform=win32,linux" id="CT_WorkSpace">
+			<command idQ="RB_MembershipService"/>
+			<separator/>
+			<command idQ="RB_CommonCmd_Trans"/>
+			<separator/>
+			<command idQ="RB_WPSAIGC"/>
+			<separator/>
+			<command idQ="RB_WPSAI"/>
+			<separator/>
+			<command idQ="RB_CommonCmd_ThesisService"/>
+			<separator/>
+			<command idQ="RB_CommonCmd_Sceenservice"/>
+			<separator/>
+			<command idKey="KWpsEsign" idQ="RB_CommonCmd_sign"/>
+			<separator/>
+			<command idQ="RB_CommonCmd_convenience_tool"/>
+			<separator/>
+			<command idQ="RB_CommonCmd_template_resource"/>
+			<separator/>
+			<command idQ="RB_MoreApp"/>
+		</subcommand>
+	</subcommands>
+</shell>

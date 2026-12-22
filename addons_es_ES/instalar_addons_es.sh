@@ -2,11 +2,13 @@
 set -euo pipefail
 
 # Instala (o restaura con --restore) las traducciones al español de los complementos
-# de WPS Office 12.1 (Inicio/kstartpage, Centro de configuración/kweboptioncenter,
-# koptioncenter y panel de cuenta/kpromeaccountpanel).
+# y menús de WPS Office 12.1 (Inicio/kstartpage, Centro de configuración/kweboptioncenter,
+# koptioncenter, panel de cuenta/kpromeaccountpanel y Características especiales/CT_WorkSpace.kuip).
 
 BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ADDONS_DIR="/opt/kingsoft/wps-office/office6/addons"
+OFFICE_DIR="/opt/kingsoft/wps-office/office6"
+ADDONS_DIR="${OFFICE_DIR}/addons"
+RES_DIR="${OFFICE_DIR}/res"
 
 if [[ "${EUID}" -ne 0 ]]; then
   echo "Ejecuta este script con sudo:"
@@ -43,7 +45,7 @@ restore_file() {
 }
 
 if [[ "${1:-}" == "--restore" ]]; then
-  echo "Restaurando archivos originales de complementos..."
+  echo "Restaurando archivos originales..."
   restore_file "${ADDONS_DIR}/kweboptioncenter/entry/index.html"
   restore_file "${ADDONS_DIR}/kweboptioncenter/entry/static/js/entry.js"
   restore_file "${ADDONS_DIR}/koptioncenter/mui/default/htmllinux/index.html"
@@ -51,11 +53,14 @@ if [[ "${1:-}" == "--restore" ]]; then
   restore_file "${ADDONS_DIR}/koptioncenter/mui/es_ES/koptioncenter.qm"
   restore_file "${ADDONS_DIR}/kpromeaccountpanel/mui/es_ES/kpromeaccountpanel.qm"
   restore_file "${ADDONS_DIR}/kstartpage/mui/es_ES/kstartpage.qm"
+  restore_file "${RES_DIR}/commands/wps/ongmani/CT_WorkSpace.kuip"
+  restore_file "${RES_DIR}/commands/et/ongmani/CT_WorkSpace.kuip"
+  restore_file "${RES_DIR}/commands/wpp/ongmani/CT_WorkSpace.kuip"
   echo "Listo. Reinicia WPS Office para aplicar los cambios."
   exit 0
 fi
 
-echo "Instalando traducciones al español para complementos de WPS Office..."
+echo "Instalando traducciones al español para complementos y cinta de WPS Office..."
 backup_and_copy "${BASE_DIR}/kweboptioncenter/entry/index.html" "${ADDONS_DIR}/kweboptioncenter/entry/index.html"
 backup_and_copy "${BASE_DIR}/kweboptioncenter/entry/static/js/entry.js" "${ADDONS_DIR}/kweboptioncenter/entry/static/js/entry.js"
 backup_and_copy "${BASE_DIR}/koptioncenter/mui/default/htmllinux/index.html" "${ADDONS_DIR}/koptioncenter/mui/default/htmllinux/index.html"
@@ -63,6 +68,9 @@ backup_and_copy "${BASE_DIR}/koptioncenter/mui/default/htmllinux/static/js/app.j
 backup_and_copy "${BASE_DIR}/koptioncenter/mui/es_ES/koptioncenter.qm" "${ADDONS_DIR}/koptioncenter/mui/es_ES/koptioncenter.qm"
 backup_and_copy "${BASE_DIR}/kpromeaccountpanel/mui/es_ES/kpromeaccountpanel.qm" "${ADDONS_DIR}/kpromeaccountpanel/mui/es_ES/kpromeaccountpanel.qm"
 backup_and_copy "${BASE_DIR}/kstartpage/mui/es_ES/kstartpage.qm" "${ADDONS_DIR}/kstartpage/mui/es_ES/kstartpage.qm"
+backup_and_copy "${BASE_DIR}/res/commands/wps/ongmani/CT_WorkSpace.kuip" "${RES_DIR}/commands/wps/ongmani/CT_WorkSpace.kuip"
+backup_and_copy "${BASE_DIR}/res/commands/et/ongmani/CT_WorkSpace.kuip" "${RES_DIR}/commands/et/ongmani/CT_WorkSpace.kuip"
+backup_and_copy "${BASE_DIR}/res/commands/wpp/ongmani/CT_WorkSpace.kuip" "${RES_DIR}/commands/wpp/ongmani/CT_WorkSpace.kuip"
 
 echo ""
 echo "Instalación completada. Cierra y vuelve a abrir WPS Office para ver los cambios."
