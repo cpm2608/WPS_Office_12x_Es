@@ -7,6 +7,7 @@ Este repositorio contiene los archivos y el instalador automatizado para traduci
 - Traducción de complementos (`addons_es_ES/`):
   - **Inicio / WPS Docs y buscador** (`kstartpage.qm`, `kpromeaccountpanel.qm`).
   - **Barra lateral y filtros** (`khyperion.qm`).
+  - **Diálogo Abrir/Guardar archivo** (`kcloudfiledialog.qm`).
   - **Menú Nuevo** (`kcreatefilepanel.qm` y `kcreatefilepanel.data`).
   - **Centro de configuración** (`kweboptioncenter` y `koptioncenter` con hashes SRI `sha384` actualizados).
   - **Pestaña Características especiales** (`res/commands/{wps,et,wpp}/ongmani/CT_WorkSpace.kuip`).
