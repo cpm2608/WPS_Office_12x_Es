@@ -94,7 +94,30 @@ for f in wps-office-et.desktop wps-office-wps.desktop wps-office-wpp.desktop wps
     sed -i 's|^Exec=|Exec=env LANG=es_MX.UTF-8 |' "${HOME}/.local/share/applications/${f}"
   fi
 done
+python3 - "${HOME}/.local/share/applications" <<'PY'
+from pathlib import Path
+import re, sys
+
+app_dir = Path(sys.argv[1])
+kw_map = {
+    "wps-office-wps.desktop": "word;doc;docx;wps docs;documento;texto;",
+    "wps-office-et.desktop": "excel;xls;xlsx;sheets;wps sheets;hoja;calculo;cálculo;",
+    "wps-office-wpp.desktop": "powerpoint;ppt;pptx;slides;wps slides;presentacion;presentación;",
+}
+for fname, kws in kw_map.items():
+    p = app_dir / fname
+    if not p.exists():
+        continue
+    text = p.read_text(encoding="utf-8")
+    if re.search(r'^Keywords=', text, re.MULTILINE):
+        text = re.sub(r'^Keywords=.*$', f'Keywords={kws}', text, count=1, flags=re.MULTILINE)
+    else:
+        text = re.sub(r'^\[Desktop Entry\]\s*$', f'[Desktop Entry]\nKeywords={kws}', text, count=1, flags=re.MULTILINE)
+    p.write_text(text, encoding="utf-8")
+PY
 command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "${HOME}/.local/share/applications" 2>/dev/null || true
+command -v kbuildsycoca6 >/dev/null 2>&1 && kbuildsycoca6 --noincremental >/dev/null 2>&1 || true
+command -v kbuildsycoca5 >/dev/null 2>&1 && kbuildsycoca5 --noincremental >/dev/null 2>&1 || true
 
 echo "==> 7/9 Aplicando export LANG=es_MX.UTF-8 en /usr/bin/{et,wps,wpp,wpspdf}..."
 for cmd in /usr/bin/et /usr/bin/wps /usr/bin/wpp /usr/bin/wpspdf; do

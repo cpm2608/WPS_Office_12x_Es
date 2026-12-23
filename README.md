@@ -13,6 +13,7 @@ Este repositorio contiene los archivos y el instalador automatizado para traduci
   - **Pestaña Características especiales** (`res/commands/{wps,et,wpp}/ongmani/CT_WorkSpace.kuip`).
 - Formatos de Microsoft Office (`.docx`, `.xlsx`, `.pptx`) configurados como formato predeterminado al guardar.
 - Plantillas de **Documento nuevo** en español y formato estándar OOXML (`templates/`): `Documento.docx`, `Hoja de cálculo.xlsx` y `Presentación.pptx`.
+- Palabras clave ocultas (`Keywords=`) en los lanzadores `.desktop` para que GNOME y KDE encuentren WPS al buscar **word**, **excel** o **powerpoint** sin cambiar el nombre de las aplicaciones.
 - Corrección del borde blanco (`#d8d8d8`) en los temas oscuros (`2018white_dark`, `2019dark`, `2020dark_pdf`) definiendo `border-linux="#121212"` y `shadow_Border="#121212"` en `wpsoffice.kuip` (se funde con el fondo oscuro incluso con escalado DPI).
 - Configuración automática de `~/.config/Kingsoft/Office.conf`, modo multiventana, wrappers `~/.local/bin/`, lanzadores locales y `/usr/bin/{et,wps,wpp,wpspdf}` con `LANG=es_MX.UTF-8` para usar **miles con coma (`,`), decimales con punto (`.`) y símbolo `$`** de forma predeterminada (manteniendo la interfaz en español).
 
@@ -47,7 +48,7 @@ El comando descarga este repositorio en una carpeta temporal, ejecuta todo el pr
 > 3. Copia `spellcheck/*` en `/opt/kingsoft/wps-office/office6/dicts/spellcheck/` y `spellcheck/es_NI` en `~/.local/share/Kingsoft/office6/dicts/es_NI/`.
 > 4. Ejecuta `addons_es_ES/instalar_addons_es.sh` (crea respaldos `.bak` automáticos).
 > 5. Configura `~/.config/Kingsoft/Office.conf` (`languages=es_ES`, `common\DefaultLanguage=3082`, `common\Local\UILanguage=3082`, `common\Local\RegionLanguage=es_MX`, `AppComponentMode=prome_independ`, y formatos de guardado predeterminados de Microsoft Office: `wps\Application%20Settings\DefaultSaveFormat=MSWORD12`, `et\Application%20Settings\SaveAsFileType=.xlsx`, `wpp\Application%20Settings\SaveFilesAs=2`).
-> 6. Crea wrappers en `~/.local/bin/{et,wps,wpp,wpspdf}` y lanzadores en `~/.local/share/applications/` con `LANG=es_MX.UTF-8` y actualiza la base de datos de menú.
+> 6. Crea wrappers en `~/.local/bin/{et,wps,wpp,wpspdf}` y lanzadores en `~/.local/share/applications/` con `LANG=es_MX.UTF-8`, añade `Keywords=` para buscar `word` / `excel` / `powerpoint` en GNOME y KDE sin cambiar los nombres, y actualiza la base de datos de menú.
 > 7. Añade `export LANG=es_MX.UTF-8` a `/usr/bin/{et,wps,wpp,wpspdf}` (para evitar cachés de GNOME) sin duplicar la línea.
 > 8. Elimina las plantillas antiguas (`.wps`, `.et`, `.dps` en chino o español y las anteriores con `WPS` en el nombre) e instala las plantillas en español con formato estándar (`Documento.docx`, `Hoja de cálculo.xlsx`, `Presentación.pptx`) tanto en `~/Plantillas/` (`xdg-user-dir TEMPLATES`, sin candado) como en `/opt/kingsoft/wps-office/templates/`.
 > 9. Corrige el borde blanco de la ventana sin maximizar en los temas oscuros (`2018white_dark`, `2019dark`, `2020dark_pdf`) añadiendo `<color name="border-linux" value="#121212"/>` y cambiando `shadow_Border` a `#121212` (con respaldo `.bak`).
