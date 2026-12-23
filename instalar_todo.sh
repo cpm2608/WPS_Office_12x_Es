@@ -152,19 +152,20 @@ import re, sys, xml.etree.ElementTree as ET
 
 p = Path(sys.argv[1])
 text = p.read_text(encoding="utf-8")
-updated = text.replace(
-    '<color name="shadow_Border" value="CommonThemePalette::kd-color-line-regular"/>',
-    '<color name="shadow_Border" value="#333333"/>',
+updated = re.sub(
+    r'<color name="shadow_Border" value="[^"]*"/>',
+    '<color name="shadow_Border" value="#121212"/>',
+    text,
 )
 def repl(m):
     block = m.group(0)
     if 'name="border-linux"' in block:
         return re.sub(
             r'<color name="border-linux" value="[^"]*"/>',
-            '<color name="border-linux" value="#2B2B2B"/>',
+            '<color name="border-linux" value="#121212"/>',
             block,
         )
-    return block.replace('</style>', '<color name="border-linux" value="#2B2B2B"/></style>', 1)
+    return block.replace('</style>', '<color name="border-linux" value="#121212"/></style>', 1)
 updated = re.sub(r'<style class="KPromeMainWindow">.*?</style>', repl, updated, flags=re.S)
 if updated != text:
     ET.fromstring(updated)
