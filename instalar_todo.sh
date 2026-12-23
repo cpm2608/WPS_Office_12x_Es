@@ -20,24 +20,24 @@ if [[ ! -d "${OFFICE_DIR}" ]]; then
   exit 1
 fi
 
-echo "==> 1/8 Cerrando procesos en segundo plano de WPS Office..."
+echo "==> 1/9 Cerrando procesos en segundo plano de WPS Office..."
 pkill -f "${OFFICE_DIR}/" 2>/dev/null || true
 sleep 1
 
-echo "==> 2/8 Instalando archivos de idioma (mui/es_ES y mui/es_MX)..."
+echo "==> 2/9 Instalando archivos de idioma (mui/es_ES y mui/es_MX)..."
 sudo mkdir -p "${OFFICE_DIR}/mui"
 sudo cp -r "${BASE_DIR}/mui/"* "${OFFICE_DIR}/mui/"
 
-echo "==> 3/8 Instalando diccionarios de corrección ortográfica (spellcheck)..."
+echo "==> 3/9 Instalando diccionarios de corrección ortográfica (spellcheck)..."
 sudo mkdir -p "${OFFICE_DIR}/dicts/spellcheck"
 sudo cp -r "${BASE_DIR}/spellcheck/"* "${OFFICE_DIR}/dicts/spellcheck/"
 mkdir -p "${HOME}/.local/share/Kingsoft/office6/dicts/es_NI"
 cp -f "${BASE_DIR}/spellcheck/es_NI/"* "${HOME}/.local/share/Kingsoft/office6/dicts/es_NI/"
 
-echo "==> 4/8 Instalando traducciones de complementos y Características especiales..."
+echo "==> 4/9 Instalando traducciones de complementos y Características especiales..."
 sudo bash "${BASE_DIR}/addons_es_ES/instalar_addons_es.sh"
 
-echo "==> 5/8 Configurando ${HOME}/.config/Kingsoft/Office.conf..."
+echo "==> 5/9 Configurando ${HOME}/.config/Kingsoft/Office.conf..."
 CONF_DIR="${HOME}/.config/Kingsoft"
 CONF_FILE="${CONF_DIR}/Office.conf"
 mkdir -p "${CONF_DIR}"
@@ -74,10 +74,13 @@ text = set_kv(text, "6.0", "common\\Local\\UILanguage", "3082")
 text = set_kv(text, "6.0", "common\\Local\\RegionLanguage", "es_MX")
 text = set_kv(text, "6.0", "wpsoffice\\Application%20Settings\\AppComponentMode", "prome_independ")
 text = set_kv(text, "6.0", "wpsoffice\\Application%20Settings\\AppComponentModeInstall", "prome_independ")
+text = set_kv(text, "6.0", "wps\\Application%20Settings\\DefaultSaveFormat", "MSWORD12")
+text = set_kv(text, "6.0", "et\\Application%20Settings\\SaveAsFileType", ".xlsx")
+text = set_kv(text, "6.0", "wpp\\Application%20Settings\\SaveFilesAs", "2")
 p.write_text(text, encoding="utf-8")
 PY
 
-echo "==> 6/8 Configurando wrappers en ~/.local/bin y lanzadores locales (LANG=es_MX.UTF-8)..."
+echo "==> 6/9 Configurando wrappers en ~/.local/bin y lanzadores locales (LANG=es_MX.UTF-8)..."
 mkdir -p "${HOME}/.local/bin"
 for cmd in et wps wpp wpspdf; do
   printf '#!/bin/sh\nexport LANG=es_MX.UTF-8\nexec /usr/bin/%s "$@"\n' "${cmd}" > "${HOME}/.local/bin/${cmd}"
@@ -93,41 +96,83 @@ for f in wps-office-et.desktop wps-office-wps.desktop wps-office-wpp.desktop wps
 done
 command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "${HOME}/.local/share/applications" 2>/dev/null || true
 
-echo "==> 7/8 Aplicando export LANG=es_MX.UTF-8 en /usr/bin/{et,wps,wpp,wpspdf}..."
+echo "==> 7/9 Aplicando export LANG=es_MX.UTF-8 en /usr/bin/{et,wps,wpp,wpspdf}..."
 for cmd in /usr/bin/et /usr/bin/wps /usr/bin/wpp /usr/bin/wpspdf; do
   if [[ -f "${cmd}" ]] && ! grep -q '^export LANG=es_MX.UTF-8$' "${cmd}"; then
     sudo sed -i '1a export LANG=es_MX.UTF-8' "${cmd}"
   fi
 done
 
-echo "==> 8/8 Traduciendo plantillas de documento nuevo (Plantillas y /opt/kingsoft/wps-office/templates)..."
+echo "==> 8/9 Instalando plantillas .docx/.xlsx/.pptx en español (Plantillas y /opt/kingsoft/wps-office/templates)..."
 TEMPLATES_DIR="$(xdg-user-dir TEMPLATES 2>/dev/null || echo "${HOME}/Plantillas")"
-translate_templates_dir() {
+install_spanish_templates() {
   local dir="$1"
   local use_sudo="${2:-0}"
-  [[ -d "${dir}" ]] || return 0
-  local pairs=(
-    "WPS文字文档.wps:Documento WPS.wps"
-    "WPS演示文稿.dps:Presentación WPS.dps"
-    "WPS表格工作表.et:Hoja de cálculo WPS.et"
+  local old_files=(
+    "WPS文字文档.wps"
+    "WPS演示文稿.dps"
+    "WPS表格工作表.et"
+    "Documento WPS.wps"
+    "Presentación WPS.dps"
+    "Hoja de cálculo WPS.et"
+    "Documento WPS.docx"
+    "Hoja de cálculo WPS.xlsx"
+    "Presentación WPS.pptx"
   )
-  for pair in "${pairs[@]}"; do
-    local src="${dir}/${pair%%:*}"
-    local dst="${dir}/${pair##*:}"
-    if [[ -f "${src}" ]]; then
-      if [[ "${use_sudo}" -eq 1 ]]; then
-        sudo mv -f "${src}" "${dst}"
-        sudo chmod 644 "${dst}"
-      else
-        cp -f "${src}" "${dst}" && rm -f "${src}"
-        chmod 644 "${dst}"
-      fi
-      echo "  [OK] ${dst}"
-    fi
-  done
+  if [[ "${use_sudo}" -eq 1 ]]; then
+    [[ -d "${dir}" ]] || return 0
+    for old in "${old_files[@]}"; do
+      sudo rm -f "${dir}/${old}"
+    done
+    sudo cp -f "${BASE_DIR}/templates/"* "${dir}/"
+    sudo chmod 644 "${dir}/Documento.docx" "${dir}/Hoja de cálculo.xlsx" "${dir}/Presentación.pptx"
+  else
+    mkdir -p "${dir}"
+    for old in "${old_files[@]}"; do
+      rm -f "${dir}/${old}"
+    done
+    cp -f "${BASE_DIR}/templates/"* "${dir}/"
+    chmod 644 "${dir}/Documento.docx" "${dir}/Hoja de cálculo.xlsx" "${dir}/Presentación.pptx"
+  fi
+  echo "  [OK] ${dir}: Documento.docx, Hoja de cálculo.xlsx, Presentación.pptx"
 }
-translate_templates_dir "${TEMPLATES_DIR}" 0
-translate_templates_dir "/opt/kingsoft/wps-office/templates" 1
+install_spanish_templates "${TEMPLATES_DIR}" 0
+install_spanish_templates "/opt/kingsoft/wps-office/templates" 1
+
+echo "==> 9/9 Corrigiendo borde blanco (#d8d8d8) en temas oscuros (border-linux y shadow_Border)..."
+for skin in 2018white_dark 2019dark 2020dark_pdf; do
+  skin_file="${OFFICE_DIR}/skins/${skin}/wpsoffice.kuip"
+  if [[ -f "${skin_file}" ]]; then
+    if [[ ! -f "${skin_file}.bak" ]]; then
+      sudo cp -a "${skin_file}" "${skin_file}.bak"
+    fi
+    sudo python3 - "${skin_file}" <<'PY'
+from pathlib import Path
+import re, sys, xml.etree.ElementTree as ET
+
+p = Path(sys.argv[1])
+text = p.read_text(encoding="utf-8")
+updated = text.replace(
+    '<color name="shadow_Border" value="CommonThemePalette::kd-color-line-regular"/>',
+    '<color name="shadow_Border" value="#333333"/>',
+)
+def repl(m):
+    block = m.group(0)
+    if 'name="border-linux"' in block:
+        return re.sub(
+            r'<color name="border-linux" value="[^"]*"/>',
+            '<color name="border-linux" value="#2B2B2B"/>',
+            block,
+        )
+    return block.replace('</style>', '<color name="border-linux" value="#2B2B2B"/></style>', 1)
+updated = re.sub(r'<style class="KPromeMainWindow">.*?</style>', repl, updated, flags=re.S)
+if updated != text:
+    ET.fromstring(updated)
+    p.write_text(updated, encoding="utf-8")
+PY
+    echo "  [OK] ${skin}/wpsoffice.kuip"
+  fi
+done
 
 echo ""
 echo "¡Instalación completada!"
