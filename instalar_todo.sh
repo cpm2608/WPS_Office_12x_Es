@@ -162,22 +162,25 @@ install_spanish_templates() {
 install_spanish_templates "${TEMPLATES_DIR}" 0
 install_spanish_templates "/opt/kingsoft/wps-office/templates" 1
 
-echo "==> 9/9 Corrigiendo borde blanco (#d8d8d8) en temas oscuros (border-linux y shadow_Border)..."
-for skin in 2018white_dark 2019dark 2020dark_pdf; do
-  skin_file="${OFFICE_DIR}/skins/${skin}/wpsoffice.kuip"
-  if [[ -f "${skin_file}" ]]; then
-    if [[ ! -f "${skin_file}.bak" ]]; then
-      sudo cp -a "${skin_file}" "${skin_file}.bak"
-    fi
-    sudo python3 - "${skin_file}" <<'PY'
+echo "==> 9/9 Corrigiendo borde grueso (#d8d8d8) en temas oscuros y claros (border-linux y shadow_Border)..."
+patch_skin_border() {
+  local skin="$1"
+  local color="$2"
+  local skin_file="${OFFICE_DIR}/skins/${skin}/wpsoffice.kuip"
+  [[ -f "${skin_file}" ]] || return 0
+  if [[ ! -f "${skin_file}.bak" ]]; then
+    sudo cp -a "${skin_file}" "${skin_file}.bak"
+  fi
+  sudo python3 - "${skin_file}" "${color}" <<'PY'
 from pathlib import Path
 import re, sys, xml.etree.ElementTree as ET
 
 p = Path(sys.argv[1])
+color = sys.argv[2]
 text = p.read_text(encoding="utf-8")
 updated = re.sub(
     r'<color name="shadow_Border" value="[^"]*"/>',
-    '<color name="shadow_Border" value="#121212"/>',
+    f'<color name="shadow_Border" value="{color}"/>',
     text,
 )
 def repl(m):
@@ -185,17 +188,22 @@ def repl(m):
     if 'name="border-linux"' in block:
         return re.sub(
             r'<color name="border-linux" value="[^"]*"/>',
-            '<color name="border-linux" value="#121212"/>',
+            f'<color name="border-linux" value="{color}"/>',
             block,
         )
-    return block.replace('</style>', '<color name="border-linux" value="#121212"/></style>', 1)
+    return block.replace('</style>', f'<color name="border-linux" value="{color}"/></style>', 1)
 updated = re.sub(r'<style class="KPromeMainWindow">.*?</style>', repl, updated, flags=re.S)
 if updated != text:
     ET.fromstring(updated)
     p.write_text(updated, encoding="utf-8")
 PY
-    echo "  [OK] ${skin}/wpsoffice.kuip"
-  fi
+  echo "  [OK] ${skin}/wpsoffice.kuip (${color})"
+}
+for skin in 2018white_dark 2019dark 2020dark_pdf; do
+  patch_skin_border "${skin}" "#121212"
+done
+for skin in 2019white 2019gov; do
+  patch_skin_border "${skin}" "#F0F0F0"
 done
 
 echo ""
