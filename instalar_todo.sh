@@ -20,24 +20,24 @@ if [[ ! -d "${OFFICE_DIR}" ]]; then
   exit 1
 fi
 
-echo "==> 1/9 Cerrando procesos en segundo plano de WPS Office..."
+echo "==> 1/10 Cerrando procesos en segundo plano de WPS Office..."
 pkill -f "${OFFICE_DIR}/" 2>/dev/null || true
 sleep 1
 
-echo "==> 2/9 Instalando archivos de idioma (mui/es_ES y mui/es_MX)..."
+echo "==> 2/10 Instalando archivos de idioma (mui/es_ES y mui/es_MX)..."
 sudo mkdir -p "${OFFICE_DIR}/mui"
 sudo cp -r "${BASE_DIR}/mui/"* "${OFFICE_DIR}/mui/"
 
-echo "==> 3/9 Instalando diccionarios de corrección ortográfica (spellcheck)..."
+echo "==> 3/10 Instalando diccionarios de corrección ortográfica (spellcheck)..."
 sudo mkdir -p "${OFFICE_DIR}/dicts/spellcheck"
 sudo cp -r "${BASE_DIR}/spellcheck/"* "${OFFICE_DIR}/dicts/spellcheck/"
 mkdir -p "${HOME}/.local/share/Kingsoft/office6/dicts/es_NI"
 cp -f "${BASE_DIR}/spellcheck/es_NI/"* "${HOME}/.local/share/Kingsoft/office6/dicts/es_NI/"
 
-echo "==> 4/9 Instalando traducciones de complementos y Características especiales..."
+echo "==> 4/10 Instalando traducciones de complementos y Características especiales..."
 sudo bash "${BASE_DIR}/addons_es_ES/instalar_addons_es.sh"
 
-echo "==> 5/9 Configurando ${HOME}/.config/Kingsoft/Office.conf..."
+echo "==> 5/10 Configurando ${HOME}/.config/Kingsoft/Office.conf..."
 CONF_DIR="${HOME}/.config/Kingsoft"
 CONF_FILE="${CONF_DIR}/Office.conf"
 mkdir -p "${CONF_DIR}"
@@ -80,7 +80,7 @@ text = set_kv(text, "6.0", "wpp\\Application%20Settings\\SaveFilesAs", "2")
 p.write_text(text, encoding="utf-8")
 PY
 
-echo "==> 6/9 Configurando wrappers en ~/.local/bin y lanzadores locales (LANG=es_MX.UTF-8)..."
+echo "==> 6/10 Configurando wrappers en ~/.local/bin y lanzadores locales (LANG=es_MX.UTF-8)..."
 mkdir -p "${HOME}/.local/bin"
 for cmd in et wps wpp wpspdf; do
   printf '#!/bin/sh\nexport LANG=es_MX.UTF-8\nexec /usr/bin/%s "$@"\n' "${cmd}" > "${HOME}/.local/bin/${cmd}"
@@ -119,14 +119,14 @@ command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$
 command -v kbuildsycoca6 >/dev/null 2>&1 && kbuildsycoca6 --noincremental >/dev/null 2>&1 || true
 command -v kbuildsycoca5 >/dev/null 2>&1 && kbuildsycoca5 --noincremental >/dev/null 2>&1 || true
 
-echo "==> 7/9 Aplicando export LANG=es_MX.UTF-8 en /usr/bin/{et,wps,wpp,wpspdf}..."
+echo "==> 7/10 Aplicando export LANG=es_MX.UTF-8 en /usr/bin/{et,wps,wpp,wpspdf}..."
 for cmd in /usr/bin/et /usr/bin/wps /usr/bin/wpp /usr/bin/wpspdf; do
   if [[ -f "${cmd}" ]] && ! grep -q '^export LANG=es_MX.UTF-8$' "${cmd}"; then
     sudo sed -i '1a export LANG=es_MX.UTF-8' "${cmd}"
   fi
 done
 
-echo "==> 8/9 Instalando plantillas .docx/.xlsx/.pptx en español (Plantillas y /opt/kingsoft/wps-office/templates)..."
+echo "==> 8/10 Instalando plantillas .docx/.xlsx/.pptx en español (Plantillas y /opt/kingsoft/wps-office/templates)..."
 TEMPLATES_DIR="$(xdg-user-dir TEMPLATES 2>/dev/null || echo "${HOME}/Plantillas")"
 install_spanish_templates() {
   local dir="$1"
@@ -162,7 +162,7 @@ install_spanish_templates() {
 install_spanish_templates "${TEMPLATES_DIR}" 0
 install_spanish_templates "/opt/kingsoft/wps-office/templates" 1
 
-echo "==> 9/9 Corrigiendo borde grueso (#d8d8d8) en temas oscuros y claros (border-linux y shadow_Border)..."
+echo "==> 9/10 Corrigiendo borde grueso (#d8d8d8) en temas oscuros y claros (border-linux y shadow_Border)..."
 patch_skin_border() {
   local skin="$1"
   local color="$2"
@@ -205,6 +205,43 @@ done
 for skin in 2019white 2019gov; do
   patch_skin_border "${skin}" "#F0F0F0"
 done
+
+echo "==> 10/10 Instalando fuentes oficiales Microsoft Aptos (Aptos, Aptos Display, Serif, Mono, Narrow)..."
+APTOS_URL="https://download.microsoft.com/download/8/6/0/860a94fa-7feb-44ef-ac79-c072d9113d69/Microsoft%20Aptos%20Fonts.zip"
+APTOS_DIR="/usr/local/share/fonts/aptos"
+if [[ -d "${APTOS_DIR}" ]] && find "${APTOS_DIR}" -maxdepth 1 -type f \( -iname '*.ttf' -o -iname '*.otf' \) | grep -q .; then
+  echo "  [OK] Fuentes Microsoft Aptos ya estaban instaladas en ${APTOS_DIR}."
+else
+  APTOS_TMP="$(mktemp -d)"
+  if curl -fsSL "${APTOS_URL}" -o "${APTOS_TMP}/aptos.zip"; then
+    python3 - "${APTOS_TMP}/aptos.zip" "${APTOS_TMP}/extracted" <<'PY'
+import os, sys, zipfile
+from pathlib import Path
+
+zip_path, out_dir = sys.argv[1], Path(sys.argv[2])
+out_dir.mkdir(parents=True, exist_ok=True)
+with zipfile.ZipFile(zip_path, "r") as zf:
+    for info in zf.infolist():
+        if info.is_dir():
+            continue
+        name = Path(info.filename).name
+        if name.lower().endswith((".ttf", ".otf")):
+            (out_dir / name).write_bytes(zf.read(info.filename))
+PY
+    if find "${APTOS_TMP}/extracted" -maxdepth 1 -type f \( -iname '*.ttf' -o -iname '*.otf' \) | grep -q .; then
+      sudo mkdir -p "${APTOS_DIR}"
+      sudo cp -f "${APTOS_TMP}/extracted/"* "${APTOS_DIR}/"
+      sudo chmod 644 "${APTOS_DIR}/"*
+      command -v fc-cache >/dev/null 2>&1 && sudo fc-cache -f "${APTOS_DIR}" >/dev/null 2>&1 || true
+      echo "  [OK] Fuentes Microsoft Aptos instaladas en ${APTOS_DIR}."
+    else
+      echo "  [AVISO] No se encontraron archivos .ttf/.otf dentro del paquete de Aptos."
+    fi
+  else
+    echo "  [AVISO] No se pudo descargar Microsoft Aptos Fonts (verifica tu conexión); puedes instalarlas luego desde https://www.microsoft.com/en-us/download/details.aspx?id=106087"
+  fi
+  rm -rf "${APTOS_TMP}"
+fi
 
 echo ""
 echo "¡Instalación completada!"
